@@ -1,5 +1,4 @@
 <img width="1376" height="768" alt="screen" src="https://github.com/user-attachments/assets/d2110893-2baf-4db7-84e7-0427510e2ddb" />
-# qcc
 
 Controle Estatístico de Processo (CEP) em Python, com gráficos interativos prontos para serem incorporados em relatórios e páginas web.
 
@@ -50,21 +49,21 @@ Um arquivo de exemplo acompanha o repositório em `exemplos/`.
 
 ```python
 import pandas as pd
-import qcc
+import pyqcc
 
 df = pd.read_csv("exemplos/dados_exemplo.csv")
 
 # Cartas de controle
-fig = qcc.xbar_r_chart(df)
+fig = pyqcc.xbar_r_chart(df)
 fig.show()
 
 # Capacidade do processo (LIE = 95, LSE = 105)
-fig = qcc.capability_chart(df, lsl=95, usl=105)
-indices = qcc.capability_indices(df, lsl=95, usl=105)
+fig = pyqcc.capability_chart(df, lsl=95, usl=105)
+indices = pyqcc.capability_indices(df, lsl=95, usl=105)
 print(indices["cpk"])
 
 # Valores numéricos dos limites de controle
-limites = qcc.control_limits(df)
+limites = pyqcc.control_limits(df)
 ```
 
 Todas as funções de gráfico **retornam uma figura Plotly** e não a exibem automaticamente. Isso permite personalizá-la, salvá-la ou incorporá-la como se desejar.
