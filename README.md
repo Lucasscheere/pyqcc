@@ -1,3 +1,4 @@
+<img width="1376" height="768" alt="screen" src="https://github.com/user-attachments/assets/d2110893-2baf-4db7-84e7-0427510e2ddb" />
 # qcc
 
 Controle Estatístico de Processo (CEP) em Python, com gráficos interativos prontos para serem incorporados em relatórios e páginas web.
