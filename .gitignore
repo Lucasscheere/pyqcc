@@ -1,2 +1,4 @@
 qcc/data.py
 qcc/dados_simulados.csv
+__pycache__
+.idea

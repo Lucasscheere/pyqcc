@@ -28,7 +28,7 @@ Este projeto é independente e não tem relação com o pacote `qcc` do R (Scruc
 Diretamente do GitHub (disponível após a reestruturação do projeto como pacote):
 
 ```bash
-pip install git+https://github.com/Lucasscheere/qcc.git
+pip install git+https://github.com/Lucasscheere/pyqcc.git
 ```
 
 Requisitos: Python 3.10 ou superior; dependências: `numpy`, `pandas` e `plotly`.
