@@ -1,4 +1,6 @@
-import plotly.graph_objects as go
+from importlib import import_module
+
+go = import_module("plotly.graph_objects")
 
 background_color = "#fff"
 line_color = '#0592FF'

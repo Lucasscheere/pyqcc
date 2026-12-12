@@ -7,7 +7,7 @@ name = "pyqcc"
 version = "0.1.0"
 description = "Controle Estatístico de Processo (CEP) em Python, com gráficos Plotly interativos."
 readme = "README.md"
-requires-python = ">=3.15"
+requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Lucas Scheere" }]
@@ -16,14 +16,18 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Natural Language :: Portuguese (Brazilian)",
-    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering",
 ]
 dependencies = [
-    "numpy>=2.5",
-    "pandas>=3.1",
-    "plotly>=6.0",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "plotly>=5.15",
 ]
+
+[project.optional-dependencies]
+imagens = ["kaleido"]
+dev = ["pytest>=8"]
 
 [project.urls]
 Homepage = "https://github.com/Lucasscheere/pyqcc"
@@ -32,3 +36,6 @@ Issues = "https://github.com/Lucasscheere/pyqcc/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pyqcc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

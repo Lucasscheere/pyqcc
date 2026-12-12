@@ -1,4 +1,4 @@
-# qcc
+<img width="1376" height="768" alt="screen" src="https://github.com/user-attachments/assets/d2110893-2baf-4db7-84e7-0427510e2ddb" />
 
 Controle Estatístico de Processo (CEP) em Python, com gráficos interativos prontos para serem incorporados em relatórios e páginas web.
 
@@ -20,12 +20,12 @@ Este projeto é independente e não tem relação com o pacote `qcc` do R (Scruc
 | --- | --- |
 | `xbar_r_chart(df)` | Cartas X-barra e R, lado a lado, com limites de controle |
 | `capability_chart(df, lsl, usl)` | Histograma com curva normal e limites de especificação |
-| `capability_indices(df, lsl, usl)` | Índices Cp, Cpk, Pp e Ppk |
+| `capability_indices(df, lsl, usl)` | Índices Cp, Cpk, Pp e Ppk (e CPU, CPL, PPU, PPL, média e desvios) |
 | `control_limits(df)` | Limites de controle e linhas centrais, em valores numéricos |
 
 ## Instalação
 
-Diretamente do GitHub (disponível após a reestruturação do projeto como pacote):
+Diretamente do GitHub:
 
 ```bash
 pip install git+https://github.com/Lucasscheere/pyqcc.git
@@ -49,24 +49,47 @@ Um arquivo de exemplo acompanha o repositório em `exemplos/`.
 
 ```python
 import pandas as pd
-import qcc
+import pyqcc
 
 df = pd.read_csv("exemplos/dados_exemplo.csv")
 
 # Cartas de controle
-fig = qcc.xbar_r_chart(df)
+fig = pyqcc.xbar_r_chart(df)
 fig.show()
 
 # Capacidade do processo (LIE = 95, LSE = 105)
-fig = qcc.capability_chart(df, lsl=95, usl=105)
-indices = qcc.capability_indices(df, lsl=95, usl=105)
+fig = pyqcc.capability_chart(df, lsl=95, usl=105)
+indices = pyqcc.capability_indices(df, lsl=95, usl=105)
 print(indices["cpk"])
 
 # Valores numéricos dos limites de controle
-limites = qcc.control_limits(df)
+limites = pyqcc.control_limits(df)
 ```
 
 Todas as funções de gráfico **retornam uma figura Plotly** e não a exibem automaticamente. Isso permite personalizá-la, salvá-la ou incorporá-la como se desejar.
+
+## Erros e exceções
+
+Todas as exceções da biblioteca herdam de `pyqcc.PyqccError`.
+
+| Exceção | Quando ocorre |
+| --- | --- |
+| `InvalidDataError` | Não é um `DataFrame`; menos de 2 subgrupos; subgrupo com menos de 2 ou mais de 10 medições; colunas não numéricas; valores ausentes (`NaN`) ou infinitos |
+| `InvalidSpecificationError` | `lsl`/`usl` ausentes, não numéricos ou não finitos; `lsl >= usl` |
+| `ZeroVariationError` | Todas as medições são idênticas, ou a amplitude média dentro dos subgrupos é zero: Cp, Cpk, Pp e Ppk dividiriam por zero |
+
+O valor `0` é um limite de especificação válido (`lsl=0` funciona). `ZeroVariationError` também é um `ZeroDivisionError`, e as demais herdam de `ValueError`, então tratadores genéricos continuam funcionando:
+
+```python
+try:
+    indices = pyqcc.capability_indices(df, lsl=0, usl=10)
+except pyqcc.ZeroVariationError:
+    print("Processo sem variação: verifique a resolução da medição.")
+except pyqcc.PyqccError as erro:
+    print(f"Entrada inválida: {erro}")
+```
+
+`control_limits` e `xbar_r_chart` não falham quando não há variação: os limites coincidem com a linha central.
 
 ## Incorporando em relatórios e páginas web
 
@@ -107,18 +130,21 @@ Os **limites de controle** descrevem o comportamento natural do processo; os **l
 
 - Somente dados variáveis em subgrupos de tamanho constante (2 a 10).
 - Os índices de capacidade pressupõem processo estável e dados aproximadamente normais; verifique a estabilidade nas cartas antes de interpretar Cp e Cpk.
-- Não há, por ora, detecção automática de regras de sensibilidade (como as regras de Nelson ou da Western Electric).
+- Das regras de sensibilidade, apenas a de pontos fora dos limites de controle é sinalizada (em cor de alerta no gráfico). Não há, por ora, as regras de Nelson ou da Western Electric.
+- Os limites de especificação são bilaterais: `lsl` e `usl` são obrigatórios.
 
 ## Status
 
 | Item | Situação |
 | --- | --- |
-| Cálculo das cartas X-barra e R | Implementado (em revisão) |
-| Histograma de capacidade | Implementado (em revisão) |
-| Cp/Cpk com desvio dentro dos subgrupos | Planejado |
-| API pública conforme este documento | Planejado |
-| Pacote instalável via `pip` | Planejado |
+| Cálculo das cartas X-barra e R | Implementado |
+| Histograma de capacidade | Implementado |
+| Cp/Cpk com desvio dentro dos subgrupos | Implementado |
+| API pública conforme este documento | Implementado |
+| Instalação via `pip` a partir do GitHub | Implementado |
+| Testes automatizados (conferência manual e fórmulas) | Implementado |
 | Testes contra valores de referência (R `qcc`, JASP) | Planejado |
+| Publicação no PyPI | Planejado |
 
 ## Referências
 
