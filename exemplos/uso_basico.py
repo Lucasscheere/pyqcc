@@ -16,8 +16,9 @@ caminho = Path(__file__).parent / "dados_exemplo.csv"
 df = pd.read_csv(caminho)
 
 try:
-    # Cartas de controle
-    pyqcc.xbar_r_chart(df).show()
+    # Cartas de controle (duas figuras independentes)
+    pyqcc.xbar_chart(df).show()
+    pyqcc.r_chart(df).show()
 
     # Capacidade do processo (LIE = 95, LSE = 105)
     pyqcc.capability_chart(df, lsl=95, usl=105).show()

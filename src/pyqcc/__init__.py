@@ -3,7 +3,7 @@
 from importlib.metadata import PackageNotFoundError, version
 
 from .calculations import capability_indices, control_limits
-from .charts import capability_chart, xbar_r_chart
+from .charts import capability_chart, r_chart, xbar_chart
 from .exceptions import (
     InvalidDataError,
     InvalidSpecificationError,
@@ -18,7 +18,8 @@ except PackageNotFoundError:  # executado sem instalar o pacote
     __version__ = "0+desconhecida"
 
 __all__ = [
-    "xbar_r_chart",
+    "xbar_chart",
+    "r_chart",
     "capability_chart",
     "capability_indices",
     "control_limits",
